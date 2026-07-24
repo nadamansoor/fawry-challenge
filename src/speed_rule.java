@@ -1,20 +1,22 @@
 public class speed_rule implements rule
 {
-        @Override
-        public violation check(viecle vehicle) {
+    private String carType;
+    private int maxSpeed;
 
-            if (vehicle.getCarType().equalsIgnoreCase("Truck")
-                    && vehicle.getSpeed() > 60) {
+    public speed_rule(String carType, int maxSpeed) {
+        this.carType = carType;
+        this.maxSpeed = maxSpeed;
+    }
 
-                return new violation("Truck exceeded speed limit", 300);
-            }
+    @Override
+    public violation check(viecle vehicle) {
 
-            if (vehicle.getCarType().equalsIgnoreCase("Private")
-                    && vehicle.getSpeed() > 80) {
+        if (vehicle.getCarType().equalsIgnoreCase(carType)
+                && vehicle.getSpeed() > maxSpeed) {
 
-                return new violation("Private car exceeded speed limit", 300);
-            }
-
-            return null;
+            return new violation(carType + " exceeded speed limit", 300);
         }
+
+        return null;
+    }
     }

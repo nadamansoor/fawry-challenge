@@ -19,17 +19,15 @@ public class radar {
         rules.add(rule);
     }
 
-    public void observe(viecle vehicle) {
+    public fine observe(viecle vehicle) {
 
-        fine fine = new fine(vehicle.getPlateNumber());
+        List<violation> violations = new ArrayList<>();
 
         for (rule r : rules) {
-
             violation v = r.check(vehicle);
-
             if (v != null) {
 
-                fine.addViolation(v);
+                violations.add(v);
 
                 String ruleName = r.getClass().getSimpleName();
 
@@ -38,10 +36,13 @@ public class radar {
             }
         }
 
-        if (fine.getTotalAmount() > 0) {
-            fines.add(fine);
-            fine.printFine();
+        if (violations.isEmpty()) {
+            return null;
         }
+
+        fine fine = new fine(vehicle.getPlateNumber(), violations);
+        fines.add(fine);
+        return fine;
     }
 
     public void getAllFines() {

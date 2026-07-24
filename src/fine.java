@@ -3,41 +3,38 @@ import java.util.List;
 
 
 class fine {
+    private String plateNumber;
+    private List<violation> violations;
+    private int totalAmount;
 
-        private String plateNumber;
-        private List<violation> violations;
-        private int totalAmount;
+    public fine(String plateNumber, List<violation> violations) {
 
-        public fine(String plateNumber) {
-            this.plateNumber = plateNumber;
-            this.violations = new ArrayList<>();
-            this.totalAmount = 0;
-        }
+        this.plateNumber = plateNumber;
+        this.violations = violations;
 
-        public void addViolation(violation v) {
-            violations.add(v);
+        totalAmount = 0;
+
+        for (violation v : violations) {
             totalAmount += v.getFine();
         }
+    }
 
-        public String getPlateNumber() {
-            return plateNumber;
+    public String getPlateNumber() {
+        return plateNumber;
+    }
+
+    public int getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void printFine() {
+
+        System.out.println("Traffic fine for car " + plateNumber);
+
+        for (violation v : violations) {
+            System.out.println(v.getMessage() + " : " + v.getFine() + " EGP");
         }
 
-        public List<violation> getViolations() {
-            return violations;
-        }
-
-        public int getTotalAmount() {
-            return totalAmount;
-        }
-
-        public void printFine() {
-            System.out.println("Traffic fine for car " + plateNumber);
-
-            for (violation v : violations) {
-                System.out.println(v.getMessage() + " : " + v.getFine() + " EGP");
-            }
-
-            System.out.println("Total = " + totalAmount + " EGP");
-        }
+        System.out.println("Total = " + totalAmount + " EGP");
+    }
     }

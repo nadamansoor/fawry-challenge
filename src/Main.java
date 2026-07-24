@@ -4,7 +4,9 @@ public class Main {
     public static void main(String[] args) {
         radar radar = new radar();
 
-        radar.addRule(new speed_rule());
+        radar.addRule(new speed_rule("Truck", 60));
+        radar.addRule(new speed_rule("Private", 80));
+        radar.addRule(new speed_rule("Motorcycle", 20));
         radar.addRule(new seatbelt_rule());
 
         viecle v1 = new viecle(
@@ -12,20 +14,39 @@ public class Main {
                 "24/7/2026",
                 "Private",
                 94,
-                false);
+                false
+        );
 
         viecle v2 = new viecle(
                 "XYZ555",
                 "24/7/2026",
                 "Truck",
                 70,
-                true);
+                true
+        );
 
-        radar.observe(v1);
-        radar.observe(v2);
+        // Check first vehicle
+        fine fine1 = radar.observe(v1);
 
+        if (fine1 != null) {
+            fine1.printFine();
+        } else {
+            System.out.println("No violations for " + v1.getPlateNumber());
+        }
+
+        // Check second vehicle
+        fine fine2 = radar.observe(v2);
+
+        if (fine2 != null) {
+            fine2.printFine();
+        } else {
+            System.out.println("No violations for " + v2.getPlateNumber());
+        }
+
+        System.out.println();
         radar.getAllFines();
 
-        radar.getViolatedRules();        // to see how IntelliJ IDEA suggests fixing it.
+        System.out.println();
+        radar.getViolatedRules();
     }
-}
+    }
