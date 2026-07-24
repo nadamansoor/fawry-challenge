@@ -1,2 +1,3 @@
-package PACKAGE_NAME;public class rule {
+public interface rule {
+        violation check(viecle viecle);
 }

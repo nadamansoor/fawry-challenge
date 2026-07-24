@@ -2,14 +2,30 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        radar radar = new radar();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        radar.addRule(new speed_rule());
+        radar.addRule(new seatbelt_rule());
+
+        viecle v1 = new viecle(
+                "ABC123",
+                "24/7/2026",
+                "Private",
+                94,
+                false);
+
+        viecle v2 = new viecle(
+                "XYZ555",
+                "24/7/2026",
+                "Truck",
+                70,
+                true);
+
+        radar.observe(v1);
+        radar.observe(v2);
+
+        radar.getAllFines();
+
+        radar.getViolatedRules();        // to see how IntelliJ IDEA suggests fixing it.
     }
 }
