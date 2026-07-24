@@ -6,7 +6,7 @@ public class Main {
 
         radar.addRule(new speed_rule("Truck", 60));
         radar.addRule(new speed_rule("Private", 80));
-        radar.addRule(new speed_rule("Motorcycle", 20));
+        radar.addRule(new speed_rule("Eyad Motorcycle", 20));
         radar.addRule(new seatbelt_rule());
 
         viecle v1 = new viecle(
